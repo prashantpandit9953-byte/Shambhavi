@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Shambhavi</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(135deg,#ff6a88,#ff99ac);
+color:white;
+}
+
+.page{display:none;padding:20px}
+.active{display:block}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:10px;
+}
+
+nav button{
+padding:10px 15px;
+border:none;
+border-radius:10px;
+background:white;
+color:#ff4e50;
+cursor:pointer;
+}
+
+.photo{
+width:240px;
+border-radius:15px;
+margin-top:20px;
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+.gift{font-size:80px;cursor:pointer}
+
+.cake{font-size:90px;cursor:pointer}
+
+#cakeLeft,#cakeRight{display:none;font-size:80px}
+
+#bouquet{display:none;font-size:70px;margin-top:20px}
+
+#gameArea{
+height:250px;
+border:2px dashed white;
+position:relative;
+margin-top:20px;
+overflow:hidden;
+}
+
+#cakeGame{
+position:absolute;
+font-size:50px;
+cursor:pointer;
+}
+
+input,textarea{
+padding:10px;
+border:none;
+border-radius:8px;
+}
+
+.sparkle{
+position:absolute;
+font-size:22px;
+animation:spark 1.5s infinite;
+}
+
+@keyframes spark{
+0%{opacity:0;transform:scale(0.5)}
+50%{opacity:1;transform:scale(1.4)}
+100%{opacity:0;transform:scale(0.5)}
+}
+
+.coin{
+position:absolute;
+font-size:25px;
+animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-50px)}
+100%{transform:translateY(400px)}
+}
+
+#treasureItems{
+display:none;
+font-size:60px;
+margin-top:20px;
+}
+
+#greetingCard{
+background:white;
+color:#ff4e50;
+padding:25px;
+border-radius:15px;
+margin-top:30px;
+max-width:500px;
+margin-left:auto;
+margin-right:auto;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+
+<div id="home" class="page active">
+
+<h1>Happy Birthday Shambhavi</h1>
+
+<img src="shambhavi.png" class="photo">
+
+<p>from pxt_editz._</p>
+
+<div class="gift" onclick="openGift()">🎁</div>
+
+<div id="menu" style="display:none">
+
+<nav>
+
+<button onclick="showPage('cake')">Cake</button>
+<button onclick="showPage('game')">Game</button>
+<button onclick="showPage('secret')">Secret</button>
+<button onclick="showPage('age')">Age</button>
+<button onclick="showPage('social')">Social</button>
+<button onclick="showPage('wish')">Wish</button>
+<button onclick="showPage('surprise')">Surprise</button>
+<button onclick="showPage('feedback')">Feedback</button>
+<button onclick="showPage('astro')">AstroTalk</button>
+<button onclick="showPage('treasure')">Treasure</button>
+
+</nav>
+
+</div>
+
+<div id="greetingCard">
+
+<h2>A Special Greeting for Shambhavi</h2>
+
+<p>
+May your birthday be filled with happiness and beautiful memories.
+May your life always shine with success and joy.
+</p>
+
+<p><b>With love — pxt_editz._</b></p>
+
+</div>
+
+</div>
+
+<!-- CAKE -->
+
+<div id="cake" class="page">
+
+<h1>Cut the Cake</h1>
+
+<div id="wholeCake" class="cake" onclick="cutCake()">🎂</div>
+
+<div id="cakeLeft">🍰</div>
+<div id="cakeRight">🍰</div>
+
+<h2>Blow Candle</h2>
+
+<div class="cake" onclick="blowCandle()">🕯️</div>
+
+<div id="bouquet">💐</div>
+
+<br><br>
+
+<button onclick="showPage('home')">Back</button>
+
+</div>
+
+<!-- GAME -->
+
+<div id="game" class="page">
+
+<h1>Catch the Cake</h1>
+
+<div id="gameArea">
+<div id="cakeGame">🍰</div>
+</div>
+
+<p>Score: <span id="score">0</span></p>
+
+<button onclick="showPage('home')">Back</button>
+
+</div>
+
+<!-- SECRET -->
+
+<div id="secret" class="page">
+
+<h1>Secret Message</h1>
+
+<button onclick="showMessage()">Open</button>
+
+<p id="msg"></p>
+
+<button onclick="showPage('home')">Back</button>
+
+</div>
+
+<!-- AGE -->
+
+<div id="age" class="page">
+
+<h1>Age Calculator</h1>
+
+<input type="date" id="dob">
+
+<br><br>
+
+<button onclick="calculateAge()">Calculate</button>
+
+<h2 id="ageResult"></h2>
+
+<button onclick="showPage('home')">Back</button>
+
+</div>
+
+<!-- SOCIAL -->
+
+<div id="social" class="page">
+
+<h1>My Social Media</h1>
+
+<a href="https://www.instagram.com/pxt_editz._?igsh=MXNkYXpmbXRqdm9qeA==" target="_blank">
+
+<button>Follow us on Insta</button>
+
+</a>
+
+<br><br>
+
+<button onclick="showPage('home')">Back</button>
+
+</div>
+
+<!-- WISH -->
+
+<div id="wish" class="page">
+
+<h1>Birthday Wish</h1>
+
+<p style="font-size:22px">
+
+Happy Birthday Shambhavi  
+May your dreams come true.
+
+</p>
+
+<button onclick="showPage('home')">Back</button>
+
+</div>
+
+<!-- SURPRISE -->
+
+<div id="surprise" class="page">
+
+<h1>Surprise Gift</h1>
+
+<div class="gift" onclick="surpriseGift()">🎁</div>
+
+<h2 id="surpriseMsg"></h2>
+
+<button onclick="showPage('home')">Back</button>
+
+</div>
+
+<!-- FEEDBACK -->
+
+<div id="feedback" class="page">
+
+<h1>Feedback</h1>
+
+<p>Shambhavi agar apko hamra ee mehnat accha laga hi to tanik taarif kardijiga</p>
+
+<textarea></textarea>
+
+<br><br>
+
+<button onclick="submitFeedback()">Submit</button>
+
+<h2 id="feedbackMsg"></h2>
+
+<button onclick="showPage('home')">Back</button>
+
+</div>
+
+<!-- ASTRO -->
+
+<div id="astro" class="page">
+
+<h1>Sasta AstroTalk</h1>
+
+<button onclick="seeFuture()">See Future</button>
+
+<h2 id="futureMsg"></h2>
+
+<button onclick="showPage('home')">Back</button>
+
+</div>
+
+<!-- TREASURE -->
+
+<div id="treasure" class="page">
+
+<h1>Secret Treasure</h1>
+
+<input type="password" id="treasurePass" placeholder="Enter Password">
+
+<br><br>
+
+<button onclick="openTreasure()">Open Treasure</button>
+
+<h2 id="treasureMsg"></h2>
+
+<div id="chest" style="font-size:90px">🧰</div>
+
+<div id="treasureItems">
+
+🍨 💎 📿 🧿 🥙
+
+<p style="font-size:20px">
+Ice Cream • Earrings • Bracelet • Nazar Battu • Golgappe
+</p>
+
+<div class="sparkle" style="left:30%">✨</div>
+<div class="sparkle" style="left:60%">✨</div>
+
+</div>
+
+<div id="coins"></div>
+
+<br>
+
+<button onclick="showPage('home')">Back</button>
+
+</div>
+
+<script>
+
+function showPage(page){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"))
+document.getElementById(page).classList.add("active")
+}
+
+function openGift(){
+document.querySelector(".gift").style.display="none"
+document.getElementById("menu").style.display="block"
+}
+
+function cutCake(){
+document.getElementById("wholeCake").style.display="none"
+document.getElementById("cakeLeft").style.display="inline"
+document.getElementById("cakeRight").style.display="inline"
+}
+
+function blowCandle(){
+document.getElementById("bouquet").style.display="block"
+}
+
+function showMessage(){
+document.getElementById("msg").innerText="Once again Happy Birthday Shambhavi"
+}
+
+let score=0
+let cake=document.getElementById("cakeGame")
+
+cake.onclick=function(){
+score++
+document.getElementById("score").innerText=score
+cake.style.left=Math.random()*200+"px"
+cake.style.top=Math.random()*150+"px"
+}
+
+function calculateAge(){
+let dob=document.getElementById("dob").value
+let birth=new Date(dob)
+let today=new Date()
+let age=today.getFullYear()-birth.getFullYear()
+document.getElementById("ageResult").innerText="Age: "+age
+}
+
+function surpriseGift(){
+document.getElementById("surpriseMsg").innerText="Lots of love for you Shambhavi"
+}
+
+function submitFeedback(){
+document.getElementById("feedbackMsg").innerText="Thank you!"
+}
+
+function seeFuture(){
+document.getElementById("futureMsg").innerText="Your future is very bright. You will achieve everything."
+}
+
+function openTreasure(){
+
+let pass=document.getElementById("treasurePass").value
+
+if(pass==="3004"){
+
+document.getElementById("treasureMsg").innerText="Treasure Unlocked"
+document.getElementById("treasureItems").style.display="block"
+document.getElementById("chest").innerText="📦"
+
+createCoins()
+
+}else{
+
+document.getElementById("treasureMsg").innerText="Wrong Password"
+
+}
+
+}
+
+function createCoins(){
+
+for(let i=0;i<20;i++){
+
+let coin=document.createElement("div")
+coin.className="coin"
+coin.innerHTML="🪙"
+coin.style.left=Math.random()*100+"%"
+coin.style.animationDelay=Math.random()*2+"s"
+
+document.getElementById("coins").appendChild(coin)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
